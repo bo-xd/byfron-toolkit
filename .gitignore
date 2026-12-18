@@ -1,0 +1,8 @@
+*.o
+*.exe
+*.dll
+*.bin
+*.dmp
+*.core
+sober_locator
+byfron_emulator
