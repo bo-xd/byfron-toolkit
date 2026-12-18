@@ -149,6 +149,21 @@ runtime code + init-chain replay), `poc/injection_poc` (cave measurement),
 header; the windows components cross-compile with llvm-mingw or MSVC
 (`spoof_layer` needs MinHook).
 
+## examples
+
+runnable code, not data dumps:
+
+```
+examples/rtti_chain_walk.cpp     minimal MSVC RTTI chain walk (any PE, any class)
+examples/integrity_span_check.cpp  the checksum model in ~60 lines, with tamper demo
+```
+
+```bash
+g++ -O2 -o rtti_chain_walk examples/rtti_chain_walk.cpp
+./rtti_chain_walk RobloxPlayerBeta.exe ScriptContext   # -> vftable rvas
+./integrity_span_check RobloxPlayerBeta.exe --tamper   # -> 1 byte -> 1 span
+```
+
 per-build drift is real: section layouts already shifted between the two
 builds compared while writing this. re-run the tools on each new client
 before trusting any offset.
